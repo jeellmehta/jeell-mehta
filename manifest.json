@@ -1,0 +1,37 @@
+{
+  "name": "Personal Links",
+  "short_name": "Personal Links",
+  "description": "Quick-access dashboard for marksheets, curated sites, LinkedIn profiles, notes, and saved passwords.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070510",
+  "theme_color": "#a855f7",
+  "icons": [
+    {
+      "src": "logos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/title-logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

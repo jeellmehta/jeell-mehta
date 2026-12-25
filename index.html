@@ -1,0 +1,3123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-cyber-mode="purple-team" data-view-mode="compact">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jeell Mehta</title>
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Personal Links" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="logos/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="logos/title-logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logos/title-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logos/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="custom-wallpaper-layer" id="customWallpaperLayer"></div>
+    <div class="custom-wallpaper-dim" id="customWallpaperDim"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <canvas class="matrix-rain" id="matrixRain"></canvas>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="action-chip-btn action-chip-btn--edit top-back-btn" id="topBackBtn" hidden aria-label="Back to Home Sections">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+          Back
+        </button>
+        <div class="brand-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Jeell Web</span>
+          <span class="brand-mode-tag" id="brandModeTag">PURPLE TEAM</span>
+        </div>
+        <span class="offline-pill" id="offlineStatusPill" hidden aria-live="polite">
+          <span class="offline-dot" aria-hidden="true"></span>
+          OFFLINE
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="topbar-tool-btn" id="openVisualSettingsBtn" title="Wallpaper & Matrix Rain Settings" aria-label="Wallpaper and Matrix Rain Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span class="topbar-tool-label">BG</span>
+        </button>
+        <div class="mode-switcher" role="group" aria-label="Cybersecurity theme mode">
+          <button type="button" class="mode-btn" data-cyber-mode="red-team" title="Red Team — Offensive Ops">
+            <span class="mode-dot mode-dot--red" aria-hidden="true"></span>
+            Red
+          </button>
+          <button type="button" class="mode-btn" data-cyber-mode="blue-team" title="Blue Team — SOC Defense">
+            <span class="mode-dot mode-dot--blue" aria-hidden="true"></span>
+            Blue
+          </button>
+          <button type="button" class="mode-btn is-active" data-cyber-mode="purple-team" title="Purple Team — Adversary Emulation">
+            <span class="mode-dot mode-dot--purple" aria-hidden="true"></span>
+            Purple
+          </button>
+          <button type="button" class="mode-btn" data-cyber-mode="stealth-teal" title="Stealth Teal — Zero-Trust">
+            <span class="mode-dot mode-dot--teal" aria-hidden="true"></span>
+            Teal
+          </button>
+          <button type="button" class="mode-btn" data-cyber-mode="terminal-green" title="Terminal Green — Classic Hacker CLI">
+            <span class="mode-dot mode-dot--green" aria-hidden="true"></span>
+            Green
+          </button>
+        </div>
+        <div class="clocks-group">
+          <span class="live-clock" id="liveClock" aria-label="Current local time" title="Local system time">--:--:-- --</span>
+          <span class="live-clock live-clock--india" id="indiaClock" aria-label="Current India time (IST)" title="India Standard Time (IST)">--:--:-- --</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+    <section class="hero">
+      <div class="hero-kicker">Curated Directory &middot; Academic &amp; Vault</div>
+      <h1 class="hero-title">
+        Personal <span class="serif-accent">Links</span>
+      </h1>
+      <p class="hero-subtitle">
+        Quick-access dashboard for Saurashtra University ERP, verified student marksheets &amp; saved passwords.
+      </p>
+
+      <!-- Search & Filter Controls -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filter by name, service, or category..."
+            autocomplete="off"
+            aria-label="Filter items"
+          />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter by category">
+          <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All <span class="pill-count">0</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="marksheet" role="tab" aria-selected="false">
+            Marksheets <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="github" role="tab" aria-selected="false">
+            GitHub Sites <span class="pill-count">6</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="learning" role="tab" aria-selected="false">
+            Personal Learning <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="google-ai" role="tab" aria-selected="false">
+            Google AI <span class="pill-count">5</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="indian-gov" role="tab" aria-selected="false">
+            Indian Government <span class="pill-count">4</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="other" role="tab" aria-selected="false">
+            Other Sites <span class="pill-count">9</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="linkedin" role="tab" aria-selected="false">
+            LinkedIn <span class="pill-count">0</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="movies" role="tab" aria-selected="false">
+            Movies <span class="pill-count">4</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="password" role="tab" aria-selected="false">
+            Passwords <span class="pill-count">3</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="notes" role="tab" aria-selected="false">
+            Notes <span class="pill-count">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinned Quick Access Section -->
+    <section class="pinned-section" id="pinnedSection" hidden aria-label="Pinned Quick Access">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Favorites &amp; Quick Launch</span>
+          <h2 class="section-title"><span class="section-number">&#9733;</span> Pinned Links</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="pinnedHint">0 pinned links</span>
+        </div>
+      </div>
+      <div class="bento-grid" id="pinnedGrid"></div>
+    </section>
+
+    <!-- Directory Index Section -->
+    <section class="index-section" id="indexSection" aria-label="Directory Index">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Quick Navigation</span>
+          <h2 class="section-title">Directory Index</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="indexSummary">09 sections</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit" id="toggleAddSectionBtn" aria-expanded="false" aria-controls="addSectionPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add Section
+          </button>
+          <button type="button" class="action-chip-btn" id="toggleFullIndexBtn" aria-expanded="false">
+            Show Full List
+          </button>
+        </div>
+      </div>
+
+      <div class="add-section-panel" id="addSectionPanel" hidden>
+        <div class="add-section-head">
+          <div>
+            <span class="section-eyebrow">New Directory Section</span>
+            <h3 class="add-section-title">Create Section</h3>
+          </div>
+          <button type="button" class="icon-btn" id="closeAddSectionPanelBtn" aria-label="Close add section panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="addSectionForm" class="add-section-form">
+          <div class="add-section-grid">
+            <label class="field-group">
+              <span class="field-label">Section Name</span>
+              <input
+                type="text"
+                id="newSectionTitleInput"
+                class="modal-input"
+                placeholder="e.g. Cloud &amp; DevOps"
+                required
+              />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Eyebrow Tag (Optional)</span>
+              <input
+                type="text"
+                id="newSectionEyebrowInput"
+                class="modal-input"
+                placeholder="e.g. Tools &amp; Docs"
+              />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Default Badge (Optional)</span>
+              <input
+                type="text"
+                id="newSectionBadgeInput"
+                class="modal-input"
+                placeholder="e.g. Resource"
+              />
+            </label>
+          </div>
+
+          <div class="add-section-footer">
+            <span class="section-hint">Saved locally in your browser</span>
+            <div class="modal-footer-right">
+              <button type="button" class="secondary-btn" id="cancelAddSectionBtn">Cancel</button>
+              <button type="submit" class="save-btn">Create Section</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="index-grid" id="indexGrid"></div>
+      <div class="index-full-list" id="indexFullList" hidden></div>
+    </section>
+
+    <!-- Quick Notes & Checklist Section -->
+    <section class="notes-section" id="notesSection" aria-label="Quick Notes & Checklist">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Synced Scratchpad</span>
+          <h2 class="section-title">Quick Notes &amp; Checklist</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="notesHint">0 notes saved</span>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <form class="notes-add-form" id="notesAddForm">
+          <textarea
+            id="noteTextInput"
+            class="modal-input notes-add-textarea"
+            rows="2"
+            placeholder="Add exam date, links, or multi-line quick note... (Ctrl+Enter to add)"
+            aria-label="New quick note"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="save-btn notes-add-btn">Add Note</button>
+        </form>
+        <ul class="notes-list" id="notesList"></ul>
+        <div class="empty-section-note" id="notesEmpty">
+          No notes yet &mdash; add exam dates, IDs, or checklist items above.
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Section Page Bar (shown when diverted to a section or search) -->
+    <div class="section-page-bar" id="sectionPageBar" hidden>
+      <button type="button" class="action-chip-btn action-chip-btn--edit back-home-btn" id="backToHomeBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+        Back to Sections
+      </button>
+      <span class="section-page-label" id="sectionPageLabel">SECTION 01</span>
+    </div>
+
+    <!-- Main Links Grid -->
+    <section class="university-section" id="universitySection" aria-label="Marksheets">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Academic &amp; Verification</span>
+          <h2 class="section-title"><span class="section-number">01</span> <img src="logos/su.png" alt="Saurashtra University Logo" class="section-brand-logo" /> Marksheets</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="universityHint">5 official portal &amp; marksheet records</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="university">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="linksGrid">
+      <!-- Featured Portal Card -->
+      <article
+        class="link-card link-card--featured"
+        data-category="marksheet"
+        data-search="saurashtra university erp exam portal"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="avatar avatar--university" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="badge-group">
+              <span class="badge badge--accent">Main Portal</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Saurashtra University</h3>
+            <p class="card-desc">Official Exam &amp; Student ERP Portal</p>
+          </div>
+
+          <div class="card-footer">
+            <a
+              href="https://exam.saurashtrauniversity.ac.in/erp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-action"
+            >
+              <span>View</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="https://exam.saurashtrauniversity.ac.in/erp/"
+              data-label="Portal URL"
+              title="Copy link"
+              aria-label="Copy Saurashtra University URL"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Jeell Mehtaa -->
+      <article
+        class="link-card"
+        data-category="marksheet"
+        data-search="jeell mehtaa marksheet verification"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="avatar avatar--indigo" aria-hidden="true">JM</div>
+            <div class="badge-group">
+              <span class="badge">Marksheet</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Jeell Mehtaa</h3>
+            <p class="card-desc">Marksheet Verification Record</p>
+          </div>
+
+          <div class="card-footer">
+            <a
+              href="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=bNmRqZGAYvk="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-action"
+            >
+              <span>View</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=bNmRqZGAYvk="
+              data-label="Jeell Mehtaa link"
+              title="Copy link"
+              aria-label="Copy Jeell Mehtaa link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Hemu Mehta -->
+      <article
+        class="link-card"
+        data-category="marksheet"
+        data-search="hemu mehta hemanshumehta@2008 marksheet verification"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="avatar avatar--emerald" aria-hidden="true">HM</div>
+            <div class="badge-group">
+              <span class="badge">Marksheet</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Hemu Mehta</h3>
+            <p class="card-desc">Marksheet Verification Record &middot; HemanshuMehta@2008</p>
+          </div>
+
+          <div class="card-footer">
+            <a
+              href="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=wjbmqlmycKI="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-action"
+            >
+              <span>View</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=wjbmqlmycKI="
+              data-label="Hemu Mehta link"
+              title="Copy link"
+              aria-label="Copy Hemu Mehta link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Jenish Bhalsod -->
+      <article
+        class="link-card"
+        data-category="marksheet"
+        data-search="jenish bhalsod marksheet verification"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="avatar avatar--amber" aria-hidden="true">JB</div>
+            <div class="badge-group">
+              <span class="badge">Marksheet</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Jenish Bhalsod</h3>
+            <p class="card-desc">Marksheet Verification Record</p>
+          </div>
+
+          <div class="card-footer">
+            <a
+              href="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=nT65t2qtXII="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-action"
+            >
+              <span>View</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=nT65t2qtXII="
+              data-label="Jenish Bhalsod link"
+              title="Copy link"
+              aria-label="Copy Jenish Bhalsod link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Tohin Popatiya -->
+      <article
+        class="link-card"
+        data-category="marksheet"
+        data-search="tohin popatiya marksheet verification"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="avatar avatar--rose" aria-hidden="true">TP</div>
+            <div class="badge-group">
+              <span class="badge">Marksheet</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Tohin Popatiya</h3>
+            <p class="card-desc">Marksheet Verification Record</p>
+          </div>
+
+          <div class="card-footer">
+            <a
+              href="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=6PZZCPkZg7E="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-action"
+            >
+              <span>View</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="https://exam.saurashtrauniversity.ac.in/erp/student/List_Marksheet_Verification.aspx?ID=6PZZCPkZg7E="
+              data-label="Tohin Popatiya link"
+              title="Copy link"
+              aria-label="Copy Tohin Popatiya link"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- GitHub Sites Section -->
+    <section class="github-section" id="githubSection" aria-label="GitHub Sites">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Developer Tools &amp; Resources</span>
+          <h2 class="section-title"><span class="section-number">02</span> <img src="logos/github.svg" alt="GitHub Logo" class="section-brand-logo section-brand-logo--github" /> GitHub Sites</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="githubHint">6 curated GitHub utilities &amp; repositories</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="github">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="githubGrid">
+        <!-- GitHub1s -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites github1s vs code editor repo viewer"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--slate" aria-hidden="true">1s</div>
+              <div class="badge-group">
+                <span class="badge">Code Viewer</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">GitHub1s</h3>
+              <p class="card-desc">Browse any GitHub repository in a VS Code web editor</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://github1s.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://github1s.com/"
+                data-label="GitHub1s link"
+                title="Copy link"
+                aria-label="Copy GitHub1s link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GitDiagram -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites gitdiagram architecture diagram visualizer"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--cyan" aria-hidden="true">GD</div>
+              <div class="badge-group">
+                <span class="badge">Diagrams</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">GitDiagram</h3>
+              <p class="card-desc">Turn any GitHub repo into an interactive system diagram</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://gitdiagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://gitdiagram.com/"
+                data-label="GitDiagram link"
+                title="Copy link"
+                aria-label="Copy GitDiagram link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GitIngest -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites gitingest prompt digest llm context"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--teal" aria-hidden="true">GI</div>
+              <div class="badge-group">
+                <span class="badge">AI Context</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">GitIngest</h3>
+              <p class="card-desc">Convert any repository into a prompt-friendly text digest</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://gitingest.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://gitingest.com/"
+                data-label="GitIngest link"
+                title="Copy link"
+                aria-label="Copy GitIngest link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- DeepWiki -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites deepwiki documentation ai wiki"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--indigo" aria-hidden="true">DW</div>
+              <div class="badge-group">
+                <span class="badge">Documentation</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">DeepWiki</h3>
+              <p class="card-desc">AI-generated wiki &amp; deep documentation for repositories</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://deepwiki.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://deepwiki.com/"
+                data-label="DeepWiki link"
+                title="Copy link"
+                aria-label="Copy DeepWiki link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GitReverse -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites gitreverse reverse engineer repository"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--orange" aria-hidden="true">GR</div>
+              <div class="badge-group">
+                <span class="badge">Explorer</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">GitReverse</h3>
+              <p class="card-desc">Analyze and reverse-engineer GitHub repository structures</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://www.gitreverse.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://www.gitreverse.com/"
+                data-label="GitReverse link"
+                title="Copy link"
+                aria-label="Copy GitReverse link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Developer Portfolios -->
+        <article
+          class="link-card"
+          data-category="github"
+          data-search="github sites developer portfolios emmabostian inspiration repo"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--rose" aria-hidden="true">DP</div>
+              <div class="badge-group">
+                <span class="badge">GitHub Repo</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Developer Portfolios</h3>
+              <p class="card-desc">Curated list of developer portfolios by Emma Bostian</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://github.com/emmabostian/developer-portfolios"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://github.com/emmabostian/developer-portfolios"
+                data-label="Developer Portfolios link"
+                title="Copy link"
+                aria-label="Copy Developer Portfolios link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Personal Learning Section -->
+    <section class="learning-section" id="learningSection" aria-label="Personal Learning">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Courses &amp; Roadmaps</span>
+          <h2 class="section-title"><span class="section-number">03</span> Personal Learning</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="learningHint">5 cybersecurity, AI &amp; Linux resources</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="learning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="learningGrid">
+        <!-- Cyber Security (NetAcad) -->
+        <article
+          class="link-card"
+          data-category="learning"
+          data-search="personal learning cyber security cisco netacad cybersecurity course"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--emerald" aria-hidden="true">CS</div>
+              <div class="badge-group">
+                <span class="badge">Cisco NetAcad</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Cyber Security</h3>
+              <p class="card-desc">Cisco Networking Academy cybersecurity track &amp; labs</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://www.netacad.com/cybersecurity"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://www.netacad.com/cybersecurity"
+                data-label="Cyber Security (NetAcad) link"
+                title="Copy link"
+                aria-label="Copy Cyber Security NetAcad link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI (JioPC Embibe) -->
+        <article
+          class="link-card"
+          data-category="learning"
+          data-search="personal learning ai artificial intelligence jiopc embibe courses"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--violet" aria-hidden="true">AI</div>
+              <div class="badge-group">
+                <span class="badge">Embibe Courses</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">AI</h3>
+              <p class="card-desc">JioPC Embibe learning portal for AI courses</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://jiopc.embibe.com/courses/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://jiopc.embibe.com/courses/login"
+                data-label="AI course link"
+                title="Copy link"
+                aria-label="Copy AI course link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Linux (Instagram Reel) -->
+        <article
+          class="link-card"
+          data-category="learning"
+          data-search="personal learning linux instagram reel resource"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--amber" aria-hidden="true">LX</div>
+              <div class="badge-group">
+                <span class="badge">Instagram Reel</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Linux</h3>
+              <p class="card-desc">Saved Linux learning reel on Instagram</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Freel%2FDftkDEkT7si%2F%3Fmdxt%3DMWE1OGh5OWdncmxwMw%253D%253D&is_from_rle"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Freel%2FDftkDEkT7si%2F%3Fmdxt%3DMWE1OGh5OWdncmxwMw%253D%253D&is_from_rle"
+                data-label="Linux reel link"
+                title="Copy link"
+                aria-label="Copy Linux reel link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cyber Security (Instagram Reel) -->
+        <article
+          class="link-card"
+          data-category="learning"
+          data-search="personal learning cyber security cybersecurity instagram reel resource"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--fuchsia" aria-hidden="true">CS</div>
+              <div class="badge-group">
+                <span class="badge">Instagram Reel</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Cyber Security</h3>
+              <p class="card-desc">Saved Cyber Security learning reel on Instagram</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Freel%2FDfmilk4TBDX%2F%3Fxtok%3DMWV6Z2xudzlrZjZrcQ%253D%253D&is_from_rle"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Freel%2FDfmilk4TBDX%2F%3Fxtok%3DMWV6Z2xudzlrZjZrcQ%253D%253D&is_from_rle"
+                data-label="Cyber Security reel link"
+                title="Copy link"
+                aria-label="Copy Cyber Security reel link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CS 0 to 90 Days -->
+        <article
+          class="link-card link-card--featured"
+          data-category="learning"
+          data-search="personal learning cs 0 to 90 days 90daysofcybersecurity farhanashrafdev github roadmap"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--teal" aria-hidden="true">90</div>
+              <div class="badge-group">
+                <span class="badge badge--accent">90-Day Roadmap</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">CS 0 to 90 Days</h3>
+              <p class="card-desc">Structured 90 Days of Cyber Security GitHub study guide</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://github.com/farhanashrafdev/90DaysOfCyberSecurity"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://github.com/farhanashrafdev/90DaysOfCyberSecurity"
+                data-label="CS 0 to 90 Days link"
+                title="Copy link"
+                aria-label="Copy CS 0 to 90 Days link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Google AI & Labs Section -->
+    <section class="google-section" id="googleSection" aria-label="Google AI & Labs">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Experiments &amp; Workspace</span>
+          <h2 class="section-title"><span class="section-number">04</span> <img src="logos/ai-studio.png" alt="Google AI Logo" class="section-brand-logo section-brand-logo--github" /> Google AI &amp; Labs</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="googleHint">5 AI studio, design &amp; Labs tools</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="google-ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="googleGrid">
+        <!-- Google AI Studio -->
+        <article
+          class="link-card link-card--featured"
+          data-category="google-ai"
+          data-search="google ai studio prompts new chat gemini workspace"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--university" aria-hidden="true">AI</div>
+              <div class="badge-group">
+                <span class="badge badge--accent">AI Studio</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Google AI Studio</h3>
+              <p class="card-desc">Start a new Gemini prompt &amp; prototype directly in AI Studio</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://aistudio.google.com/prompts/new_chat"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://aistudio.google.com/prompts/new_chat"
+                data-label="Google AI Studio link"
+                title="Copy link"
+                aria-label="Copy Google AI Studio link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Google Stitch -->
+        <article
+          class="link-card"
+          data-category="google-ai"
+          data-search="google stitch ui design code generator"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--sky" aria-hidden="true">ST</div>
+              <div class="badge-group">
+                <span class="badge">UI Design</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Google Stitch</h3>
+              <p class="card-desc">AI-powered UI design &amp; front-end code generation</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://stitch.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://stitch.google.com/"
+                data-label="Google Stitch link"
+                title="Copy link"
+                aria-label="Copy Google Stitch link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Google Opal -->
+        <article
+          class="link-card"
+          data-category="google-ai"
+          data-search="google opal developers faq ai mini apps"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--teal" aria-hidden="true">OP</div>
+              <div class="badge-group">
+                <span class="badge">Google Developers</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Google Opal</h3>
+              <p class="card-desc">Opal developer overview &amp; frequently asked questions</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://developers.google.com/opal/faq"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://developers.google.com/opal/faq"
+                data-label="Google Opal link"
+                title="Copy link"
+                aria-label="Copy Google Opal link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Google Pomelli -->
+        <article
+          class="link-card"
+          data-category="google-ai"
+          data-search="google labs pomelli about ai experiment"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--orange" aria-hidden="true">PM</div>
+              <div class="badge-group">
+                <span class="badge">Google Labs</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Pomelli</h3>
+              <p class="card-desc">Google Labs experiment overview &amp; details</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://labs.google.com/pomelli/about/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://labs.google.com/pomelli/about/"
+                data-label="Pomelli link"
+                title="Copy link"
+                aria-label="Copy Pomelli link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Google Mixboard -->
+        <article
+          class="link-card"
+          data-category="google-ai"
+          data-search="google labs mixboard welcome ai moodboard canvas"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--fuchsia" aria-hidden="true">MB</div>
+              <div class="badge-group">
+                <span class="badge">Google Labs</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Mixboard</h3>
+              <p class="card-desc">Google Labs AI moodboard &amp; visual brainstorming canvas</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://labs.google.com/mixboard/welcome"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://labs.google.com/mixboard/welcome"
+                data-label="Mixboard link"
+                title="Copy link"
+                aria-label="Copy Mixboard link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Indian Government Section -->
+    <section class="gov-section" id="govSection" aria-label="Indian Government">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Citizen &amp; Travel Services</span>
+          <h2 class="section-title"><span class="section-number">05</span> <img src="logos/india-gov.svg" alt="Indian Government Emblem" class="section-brand-logo" /> Indian Government</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="govHint">4 official telecom, aviation &amp; immigration portals</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="indian-gov">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="govGrid">
+        <!-- TRAI MySpeed -->
+        <article
+          class="link-card"
+          data-category="indian-gov"
+          data-search="indian government trai myspeed anubhav citizen speed dashboard"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--amber" aria-hidden="true">TR</div>
+              <div class="badge-group">
+                <span class="badge">Telecom / TRAI</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">TRAI MySpeed</h3>
+              <p class="card-desc">TRAI Anubhav citizen telecom speed &amp; network dashboard</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://anubhav.trai.gov.in/citizen/my-speed/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://anubhav.trai.gov.in/citizen/my-speed/dashboard"
+                data-label="TRAI MySpeed link"
+                title="Copy link"
+                aria-label="Copy TRAI MySpeed link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Air Suvidha -->
+        <article
+          class="link-card"
+          data-category="indian-gov"
+          data-search="indian government air suvidha civil aviation travel portal"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--sky" aria-hidden="true">AS</div>
+              <div class="badge-group">
+                <span class="badge">Civil Aviation</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Air Suvidha</h3>
+              <p class="card-desc">Ministry of Civil Aviation Air Suvidha traveler portal</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://airsuvidha.civilaviation.gov.in/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://airsuvidha.civilaviation.gov.in/edit"
+                data-label="Air Suvidha link"
+                title="Copy link"
+                aria-label="Copy Air Suvidha link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Digi Yatra -->
+        <article
+          class="link-card"
+          data-category="indian-gov"
+          data-search="indian government digi yatra foundation airport contactless travel"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--emerald" aria-hidden="true">DY</div>
+              <div class="badge-group">
+                <span class="badge">Airport Travel</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Digi Yatra</h3>
+              <p class="card-desc">Digi Yatra Foundation contactless biometric airport travel</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://digiyatrafoundation.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://digiyatrafoundation.com/"
+                data-label="Digi Yatra link"
+                title="Copy link"
+                aria-label="Copy Digi Yatra link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FTI-TTP -->
+        <article
+          class="link-card"
+          data-category="indian-gov"
+          data-search="indian government ftittp fti ttp mha fast track immigration trusted traveller"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--indigo" aria-hidden="true">FT</div>
+              <div class="badge-group">
+                <span class="badge">Immigration / MHA</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">FTI-TTP (Fast Track Immigration)</h3>
+              <p class="card-desc">Ministry of Home Affairs Trusted Traveller Programme portal</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://ftittp.mha.gov.in/fti/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://ftittp.mha.gov.in/fti/"
+                data-label="FTI-TTP link"
+                title="Copy link"
+                aria-label="Copy FTI-TTP link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Other Sites Section -->
+    <section class="other-section" id="otherSection" aria-label="Other Sites">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Design, AI &amp; References</span>
+          <h2 class="section-title"><span class="section-number">06</span> Other Sites</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="otherHint">9 web tools, media &amp; references</span>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="other">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="otherGrid">
+        <!-- MotionSites -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites motionsites ai animated motion websites"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--violet" aria-hidden="true">MS</div>
+              <div class="badge-group">
+                <span class="badge">Motion Web</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">MotionSites</h3>
+              <p class="card-desc">AI-powered animated &amp; motion website builder</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://motionsites.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://motionsites.ai/"
+                data-label="MotionSites link"
+                title="Copy link"
+                aria-label="Copy MotionSites link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Arena AI -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites arena ai direct text chat lmarena llm"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--cyan" aria-hidden="true">AR</div>
+              <div class="badge-group">
+                <span class="badge">AI Chat</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Arena AI</h3>
+              <p class="card-desc">Direct AI text chat workspace &amp; model playground</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://arena.ai/text/direct"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://arena.ai/text/direct"
+                data-label="Arena AI link"
+                title="Copy link"
+                aria-label="Copy Arena AI link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rabex -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites rabex website"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--slate" aria-hidden="true">RX</div>
+              <div class="badge-group">
+                <span class="badge">Platform</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Rabex</h3>
+              <p class="card-desc">Rabex web platform &amp; services</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://rabex.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://rabex.in/"
+                data-label="Rabex link"
+                title="Copy link"
+                aria-label="Copy Rabex link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- QuickRef.ME -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites quickref me cheat sheets developer reference"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--teal" aria-hidden="true">QR</div>
+              <div class="badge-group">
+                <span class="badge">Cheat Sheets</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">QuickRef.ME</h3>
+              <p class="card-desc">Quick reference cheat sheets for developers &amp; tools</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://quickref.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://quickref.me/"
+                data-label="QuickRef.ME link"
+                title="Copy link"
+                aria-label="Copy QuickRef.ME link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- DesignPrompts -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites designprompts dev ui ux prompts inspiration"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--rose" aria-hidden="true">DP</div>
+              <div class="badge-group">
+                <span class="badge">UI Prompts</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">DesignPrompts</h3>
+              <p class="card-desc">Curated UI/UX design prompts &amp; aesthetic style templates</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://designprompts.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://designprompts.dev/"
+                data-label="DesignPrompts link"
+                title="Copy link"
+                aria-label="Copy DesignPrompts link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ThugTV -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites thugtv tarak search streaming"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--orange" aria-hidden="true">TT</div>
+              <div class="badge-group">
+                <span class="badge">Search / Media</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">ThugTV (Tarak)</h3>
+              <p class="card-desc">Direct Tarak search results on ThugTV</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://thugtv.st/search?q=Tarak"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://thugtv.st/search?q=Tarak"
+                data-label="ThugTV link"
+                title="Copy link"
+                aria-label="Copy ThugTV link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- MKVBase -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites mkvbase media site"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--indigo" aria-hidden="true">MB</div>
+              <div class="badge-group">
+                <span class="badge">Media Hub</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">MKVBase</h3>
+              <p class="card-desc">MKVBase media directory &amp; downloads</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://mkvbase.site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://mkvbase.site/"
+                data-label="MKVBase link"
+                title="Copy link"
+                aria-label="Copy MKVBase link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartoons -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites kartoons animation cartoons login"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--amber" aria-hidden="true">KT</div>
+              <div class="badge-group">
+                <span class="badge">Animation</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Kartoons</h3>
+              <p class="card-desc">Kartoons streaming &amp; account login</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://kartoons.to/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://kartoons.to/login"
+                data-label="Kartoons link"
+                title="Copy link"
+                aria-label="Copy Kartoons link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- MindBlown AI -->
+        <article
+          class="link-card"
+          data-category="other"
+          data-search="other sites mindblown ai tools"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--fuchsia" aria-hidden="true">MB</div>
+              <div class="badge-group">
+                <span class="badge">AI Platform</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">MindBlown AI</h3>
+              <p class="card-desc">MindBlown AI web platform &amp; tools</p>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://mindblown.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://mindblown.ai/"
+                data-label="MindBlown AI link"
+                title="Copy link"
+                aria-label="Copy MindBlown AI link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LinkedIn Section -->
+    <section class="linkedin-section" id="linkedinSection" aria-label="LinkedIn">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Network &amp; Profiles</span>
+          <h2 class="section-title"><span class="section-number">07</span> LinkedIn</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="linkedinHint">0 LinkedIn profile links &middot; 0 connected</span>
+          <div class="movies-status-filters" id="linkedinStatusFilters" role="group" aria-label="Filter LinkedIn profiles by connection status">
+            <button type="button" class="action-chip-btn movie-filter-btn is-active" data-linkedin-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-linkedin-filter="unconnected" aria-pressed="false">Not Connected</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-linkedin-filter="connected" aria-pressed="false">Connected</button>
+          </div>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="linkedin" id="addLinkedinBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="linkedinGrid"></div>
+      <div class="empty-section-note" id="linkedinEmpty" hidden>
+        No links in this category yet &mdash; click + Add to add your first LinkedIn profile.
+      </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section class="movies-section" id="moviesSection" aria-label="Movies">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Watchlist &amp; Streaming</span>
+          <h2 class="section-title"><span class="section-number">08</span> Movies</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="moviesHint">4 movies &middot; 0 watched</span>
+          <div class="movies-status-filters" id="moviesStatusFilters" role="group" aria-label="Filter movies by watched status">
+            <button type="button" class="action-chip-btn movie-filter-btn is-active" data-movie-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-movie-filter="unwatched" aria-pressed="false">Unwatched</button>
+            <button type="button" class="action-chip-btn movie-filter-btn" data-movie-filter="watched" aria-pressed="false">Watched</button>
+          </div>
+          <button type="button" class="action-chip-btn action-chip-btn--edit add-section-btn" data-add-section="movies" id="addMovieBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="moviesGrid">
+        <!-- Chor Nikal Ke Bhaga 2 -->
+        <article
+          class="link-card"
+          data-category="movies"
+          data-search="movie chor nikal ke bhaga 2 hubcloud"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--rose" aria-hidden="true">JM</div>
+              <div class="badge-group">
+                <span class="badge">Movie</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Chor Nikal Ke Bhaga 2</h3>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://hubcloud.mov/drive/7vdv8oykdb1yvze"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://hubcloud.mov/drive/7vdv8oykdb1yvze"
+                data-label="Chor Nikal Ke Bhaga 2 link"
+                title="Copy link"
+                aria-label="Copy Chor Nikal Ke Bhaga 2 link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nayyi Navelli -->
+        <article
+          class="link-card"
+          data-category="movies"
+          data-search="movie nayyi navelli hubcloud"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--amber" aria-hidden="true">JM</div>
+              <div class="badge-group">
+                <span class="badge">Movie</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Nayyi Navelli</h3>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://hubcloud.mov/drive/y7ft1dv1yju62uf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://hubcloud.mov/drive/y7ft1dv1yju62uf"
+                data-label="Nayyi Navelli link"
+                title="Copy link"
+                aria-label="Copy Nayyi Navelli link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Prahaar The Nikam Story -->
+        <article
+          class="link-card"
+          data-category="movies"
+          data-search="movie prahaar the nikam story hubcloud"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--emerald" aria-hidden="true">JM</div>
+              <div class="badge-group">
+                <span class="badge">Movie</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Prahaar The Nikam Story</h3>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://hubcloud.mov/drive/dzdsyptsp1gd6qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://hubcloud.mov/drive/dzdsyptsp1gd6qr"
+                data-label="Prahaar The Nikam Story link"
+                title="Copy link"
+                aria-label="Copy Prahaar The Nikam Story link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Udta Teer -->
+        <article
+          class="link-card"
+          data-category="movies"
+          data-search="movie udta teer hubcloud"
+        >
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="avatar avatar--sky" aria-hidden="true">JM</div>
+              <div class="badge-group">
+                <span class="badge">Movie</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Udta Teer</h3>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="https://hubcloud.mov/drive/krviddfrtnbjoib"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-action"
+              >
+                <span>View</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="https://hubcloud.mov/drive/krviddfrtnbjoib"
+                data-label="Udta Teer link"
+                title="Copy link"
+                aria-label="Copy Udta Teer link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-section-note" id="moviesEmpty" hidden>
+        No movies match this filter yet.
+      </div>
+    </section>
+
+    <!-- Password Vault Section -->
+    <section class="vault-section" id="vaultSection" aria-label="Passwords">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Credential Vault</span>
+          <h2 class="section-title"><span class="section-number">09</span> Saved Passwords</h2>
+        </div>
+        <div class="index-controls">
+          <span class="section-hint" id="vaultHint">Click Show to reveal or Copy to copy passwords</span>
+          <button type="button" class="action-chip-btn vault-security-btn" id="vaultSecurityBtn" aria-label="Vault Encryption and Lock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="vaultSecurityBtnLabel">Encrypt</span>
+          </button>
+          <button type="button" class="action-chip-btn vault-manage-btn" id="vaultManageBtn" hidden aria-label="Manage Vault Encryption">
+            Settings
+          </button>
+          <button type="button" class="action-chip-btn action-chip-btn--edit" id="addPasswordCardBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Add
+          </button>
+        </div>
+      </div>
+      <div class="vault-grid" id="passwordsGrid"></div>
+    </section>
+
+    <!-- Custom Sections Container -->
+    <div id="customSectionsContainer"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" hidden>
+      <p>No matching links or passwords found.</p>
+      <button type="button" class="reset-btn" id="resetFilterBtn">Reset search</button>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>Personal Links</span>
+      <span class="footer-sep">&bull;</span>
+      <span>Press <kbd>/</kbd> to search &middot; <kbd>M</kbd> for cyber mode</span>
+    </footer>
+  </div>
+
+  <!-- Edit Password Modal -->
+  <div class="modal-backdrop" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Password Editor</span>
+          <h2 class="modal-title" id="editModalTitle">Edit Password Card</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editPasswordForm" class="modal-form">
+        <label class="field-group">
+          <span class="field-label">Card Title</span>
+          <input type="text" id="editCardTitle" class="modal-input" required />
+        </label>
+
+        <div class="modal-entries-head">
+          <span class="field-label">Accounts &amp; Passwords</span>
+          <button type="button" class="text-btn" id="addEntryBtn">+ Add Account</button>
+        </div>
+
+        <div class="modal-entries" id="editEntriesList"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn" id="resetCardBtn">Reset Defaults</button>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="save-btn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Link Modal (All Link Sections) -->
+  <div class="modal-backdrop" id="addItemModal" hidden role="dialog" aria-modal="true" aria-labelledby="addItemModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Directory Manager</span>
+          <h2 class="modal-title" id="addItemModalTitle">Add New Link</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeAddItemModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addItemForm" class="modal-form">
+        <label class="field-group">
+          <span class="field-label">Section</span>
+          <select id="addItemSectionSelect" class="modal-input">
+            <option value="university">01 &middot; Marksheets</option>
+            <option value="github">02 &middot; GitHub Sites</option>
+            <option value="learning">03 &middot; Personal Learning</option>
+            <option value="google-ai">04 &middot; Google AI &amp; Labs</option>
+            <option value="indian-gov">05 &middot; Indian Government</option>
+            <option value="other">06 &middot; Other Sites</option>
+            <option value="linkedin">07 &middot; Linkedin</option>
+          </select>
+        </label>
+
+        <label class="field-group" id="addItemSubcatGroup" hidden>
+          <span class="field-label">Category</span>
+          <select id="addItemSubcatSelect" class="modal-input">
+            <option value="marksheet">Marksheet</option>
+          </select>
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Name / Title</span>
+          <input
+            type="text"
+            id="addItemTitleInput"
+            class="modal-input"
+            placeholder="e.g. Meet Dholakiya or GitHub Docs"
+            required
+          />
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">URL / Link</span>
+          <div class="url-input-row">
+            <div class="avatar avatar--sky url-logo-preview" id="addItemLogoPreview" aria-hidden="true" title="Website logo preview">
+              <span class="avatar-initials">LK</span>
+            </div>
+            <input
+              type="text"
+              id="addItemUrlInput"
+              class="modal-input modal-input--mono"
+              placeholder="https://example.com"
+              required
+            />
+          </div>
+        </label>
+
+        <div class="duplicate-warning" id="addItemDuplicateWarning" hidden role="alert"></div>
+
+        <div class="url-clean-note" id="addItemCleanNote" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Tracking parameters removed automatically</span>
+        </div>
+
+        <div class="field-group logo-picker-group" id="logoPickerGroup">
+          <span class="field-label">Card Logo / Avatar</span>
+          <div class="logo-mode-tabs" role="tablist" aria-label="Logo mode">
+            <button type="button" class="logo-mode-tab is-active" data-logo-mode="auto" role="tab" aria-selected="true">Auto</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="url" role="tab" aria-selected="false" aria-controls="logoPanelUrl">Image URL</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="emoji" role="tab" aria-selected="false" aria-controls="logoPanelEmoji">Emoji</button>
+            <button type="button" class="logo-mode-tab" data-logo-mode="color" role="tab" aria-selected="false" aria-controls="logoPanelColor">Color</button>
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelUrl" role="tabpanel" hidden>
+            <input
+              type="url"
+              id="customLogoUrlInput"
+              class="modal-input modal-input--mono"
+              placeholder="https://example.com/logo.png"
+              aria-label="Custom logo image URL"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelEmoji" role="tabpanel" hidden>
+            <input
+              type="text"
+              id="customLogoEmojiInput"
+              class="modal-input logo-emoji-input"
+              maxlength="8"
+              placeholder="Type or pick an emoji (e.g. 🚆)"
+              aria-label="Custom logo emoji"
+              autocomplete="off"
+            />
+            <div class="logo-emoji-presets" id="logoEmojiPresets" role="group" aria-label="Quick emojis">
+              <button type="button" class="emoji-preset-btn" data-emoji="🚆" aria-label="Train">🚆</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🎓" aria-label="Education">🎓</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🤖" aria-label="AI">🤖</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🛡️" aria-label="Security">🛡️</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="⚡" aria-label="Fast">⚡</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="💻" aria-label="Code">💻</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🏛️" aria-label="Gov">🏛️</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="📚" aria-label="Books">📚</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🎬" aria-label="Media">🎬</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="💼" aria-label="Work">💼</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🌐" aria-label="Web">🌐</button>
+              <button type="button" class="emoji-preset-btn" data-emoji="🔗" aria-label="Link">🔗</button>
+            </div>
+          </div>
+
+          <div class="logo-mode-panel" id="logoPanelColor" role="tabpanel" hidden>
+            <div class="logo-color-swatches" id="logoColorSwatches" role="radiogroup" aria-label="Avatar color"></div>
+          </div>
+        </div>
+
+        <label class="field-group">
+          <span class="field-label">Badge Label (Optional)</span>
+          <input
+            type="text"
+            id="addItemBadgeInput"
+            class="modal-input"
+            placeholder="e.g. LinkedIn, Tool, Docs"
+          />
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Description (Optional)</span>
+          <input
+            type="text"
+            id="addItemDescInput"
+            class="modal-input"
+            placeholder="Short note or subtitle"
+          />
+        </label>
+
+        <div class="modal-footer">
+          <span class="section-hint" id="addItemStorageHint">Synced across devices when Cloud Sync is active</span>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelAddItemModalBtn">Cancel</button>
+            <button type="submit" class="save-btn" id="addItemSubmitBtn">Add Entry</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Code Share Modal -->
+  <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card modal-card--compact qr-modal-card">
+      <div class="modal-header qr-modal-header">
+        <div class="qr-header-row">
+          <div class="avatar avatar--university qr-header-avatar" id="qrHeaderAvatar" aria-hidden="true"></div>
+          <div class="qr-header-meta">
+            <span class="section-eyebrow qr-eyebrow">Scan &amp; Open on Phone</span>
+            <h2 class="modal-title" id="qrModalTitle">Link QR Code</h2>
+            <span class="qr-domain-pill" id="qrDomainPill" hidden>
+              <span class="qr-domain-dot" aria-hidden="true"></span>
+              <span id="qrDomainText"></span>
+            </span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="closeQrModalBtn" aria-label="Close QR modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-modal-body">
+        <div class="qr-stage" id="qrStage">
+          <div class="qr-ambient-glow" aria-hidden="true"></div>
+          <span class="qr-corner qr-corner--tl" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--tr" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--bl" aria-hidden="true"></span>
+          <span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+          <div class="qr-frame" id="qrFrame"></div>
+          <div class="qr-scan-line" aria-hidden="true"></div>
+          <div class="qr-stage-status">
+            <span class="qr-status-pulse" aria-hidden="true"></span>
+            <span>Ready to Scan</span>
+          </div>
+        </div>
+
+        <div class="qr-pass-divider" aria-hidden="true"></div>
+
+        <button type="button" class="qr-url-preview" id="qrUrlPreview" title="Click to copy link">
+          <span class="qr-url-badge" id="qrUrlProtocol">HTTPS</span>
+          <span class="qr-url-text" id="qrUrlText"></span>
+          <svg class="qr-url-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-footer qr-modal-footer">
+        <button type="button" class="secondary-btn qr-action-btn" id="copyQrUrlBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          Copy Link
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="secondary-btn qr-action-btn" id="shareFromQrBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Share
+          </button>
+          <button type="button" class="secondary-btn qr-action-btn" id="downloadQrBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download QR
+          </button>
+          <button type="button" class="save-btn qr-action-btn" id="doneQrModalBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct Share Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card modal-card--compact share-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Direct Share &middot; Clean URL</span>
+          <h2 class="modal-title" id="shareModalTitle">Share Link</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeShareModalBtn" aria-label="Close share modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="share-modal-body">
+        <button type="button" class="share-url-box" id="shareUrlCopyBtn" title="Click to copy clean URL">
+          <span class="qr-url-badge">CLEAN</span>
+          <span class="share-url-text" id="shareUrlText"></span>
+          <svg class="qr-url-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+
+        <div class="share-platforms-grid" id="sharePlatformsGrid">
+          <button type="button" class="share-platform-btn share-platform-btn--whatsapp" data-share-platform="whatsapp">
+            <span class="share-platform-icon" aria-hidden="true">WA</span>
+            <span>WhatsApp</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--instagram" data-share-platform="instagram">
+            <span class="share-platform-icon" aria-hidden="true">IG</span>
+            <span>Instagram</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--linkedin" data-share-platform="linkedin">
+            <span class="share-platform-icon" aria-hidden="true">in</span>
+            <span>LinkedIn</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--telegram" data-share-platform="telegram">
+            <span class="share-platform-icon" aria-hidden="true">TG</span>
+            <span>Telegram</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--x" data-share-platform="x">
+            <span class="share-platform-icon" aria-hidden="true">X</span>
+            <span>X / Twitter</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--email" data-share-platform="email">
+            <span class="share-platform-icon" aria-hidden="true">@</span>
+            <span>Email</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--copy" data-share-platform="copy-msg">
+            <span class="share-platform-icon" aria-hidden="true">CP</span>
+            <span>Copy Msg</span>
+          </button>
+          <button type="button" class="share-platform-btn share-platform-btn--native" data-share-platform="native" id="shareNativeBtn" hidden>
+            <span class="share-platform-icon" aria-hidden="true">↗</span>
+            <span>More Apps</span>
+          </button>
+        </div>
+
+        <p class="share-hint">Instagram copies the message + clean link and opens Instagram so you can paste into DM/Bio.</p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="section-hint" id="shareTrackingHint">Tracking params automatically stripped</span>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneShareModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Note View Modal -->
+  <div class="modal-backdrop" id="noteViewModal" hidden role="dialog" aria-modal="true" aria-labelledby="noteViewTitle">
+    <div class="modal-card note-view-modal-card">
+      <div class="modal-header">
+        <div class="note-view-head-wrap">
+          <div>
+            <span class="section-eyebrow">Quick Note &middot; Full View</span>
+            <h2 class="modal-title" id="noteViewTitle">Note Details</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="closeNoteViewModalBtn" aria-label="Close note view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="note-view-meta">
+        <span class="badge note-view-status" id="noteViewStatus">Pending</span>
+        <span class="section-hint" id="noteViewLength"></span>
+      </div>
+
+      <div class="note-view-body" id="noteViewBody"></div>
+
+      <div class="modal-footer note-view-footer">
+        <div class="note-view-actions-left">
+          <button type="button" class="secondary-btn" id="toggleDoneNoteViewBtn">Mark Done</button>
+          <button type="button" class="secondary-btn" id="copyNoteViewBtn">Copy</button>
+          <button type="button" class="secondary-btn" id="editNoteViewBtn">Edit</button>
+          <button type="button" class="secondary-btn note-dl-btn" id="downloadSingleNoteTxtBtn" title="Download this note as .txt">.txt</button>
+          <button type="button" class="secondary-btn note-dl-btn" id="downloadSingleNoteDocxBtn" title="Download this note as .docx">.docx</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneNoteViewModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop cmd-palette-backdrop" id="commandPaletteModal" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-palette-card">
+      <div class="cmd-search-row">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="cmdPaletteInput"
+          class="cmd-search-input"
+          placeholder="Type a command, section, theme, link, or note..."
+          aria-label="Search commands, sections, links, and notes"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="cmd-esc-btn" id="closeCmdPaletteBtn" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdPaletteResults" role="listbox" aria-label="Command palette results"></div>
+      <div class="cmd-footer">
+        <div class="cmd-hints">
+          <span><kbd>&uarr;&darr;</kbd> Navigate</span>
+          <span><kbd>&crarr;</kbd> Execute</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+        <span class="cmd-result-count" id="cmdPaletteCount">0 items</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wallpaper & Matrix Rain Settings Modal -->
+  <div class="modal-backdrop" id="visualSettingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="visualSettingsTitle">
+    <div class="modal-card visual-settings-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Atmosphere &amp; Battery Saver</span>
+          <h2 class="modal-title" id="visualSettingsTitle">Wallpaper &amp; Matrix Rain</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeVisualSettingsBtn" aria-label="Close visual settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="visual-settings-body">
+        <!-- Matrix Rain Block -->
+        <div class="vs-block">
+          <div class="vs-block-head">
+            <div>
+              <h3 class="vs-block-title">Matrix Number Rain</h3>
+              <p class="vs-block-desc">Turn off for distraction-free focus &amp; better battery life.</p>
+            </div>
+            <label class="vs-switch" aria-label="Toggle Matrix Rain">
+              <input type="checkbox" id="matrixToggleInput" checked />
+              <span class="vs-slider"></span>
+            </label>
+          </div>
+
+          <div class="vs-control-row">
+            <span class="vs-label">Speed</span>
+            <div class="vs-segmented" id="matrixSpeedGroup" role="group" aria-label="Matrix rain speed">
+              <button type="button" class="vs-seg-btn" data-matrix-speed="slow">Slow</button>
+              <button type="button" class="vs-seg-btn is-active" data-matrix-speed="normal">Normal</button>
+              <button type="button" class="vs-seg-btn" data-matrix-speed="fast">Fast</button>
+              <button type="button" class="vs-seg-btn" data-matrix-speed="ultra">Ultra</button>
+            </div>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="matrixOpacityInput">Rain Opacity</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="matrixOpacityInput" class="vs-range" min="10" max="100" step="5" value="52" />
+              <span class="vs-range-value" id="matrixOpacityVal">52%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Wallpaper Block -->
+        <div class="vs-block">
+          <div class="vs-block-head">
+            <div>
+              <h3 class="vs-block-title">Custom Wallpaper</h3>
+              <p class="vs-block-desc">Pick a built-in cyber backdrop, paste an image URL, or upload one.</p>
+            </div>
+          </div>
+
+          <div class="vs-presets-grid" id="wallpaperPresetsGrid" role="group" aria-label="Wallpaper presets">
+            <button type="button" class="vs-preset-btn is-active" data-wp-preset="default">
+              <span class="vs-preset-swatch vs-swatch--default"></span>
+              <span>Default</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="horizon">
+              <span class="vs-preset-swatch vs-swatch--horizon"></span>
+              <span>Horizon</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="aurora">
+              <span class="vs-preset-swatch vs-swatch--aurora"></span>
+              <span>Aurora</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="carbon">
+              <span class="vs-preset-swatch vs-swatch--carbon"></span>
+              <span>Carbon</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="synth">
+              <span class="vs-preset-swatch vs-swatch--synth"></span>
+              <span>Synthwave</span>
+            </button>
+            <button type="button" class="vs-preset-btn" data-wp-preset="minimal">
+              <span class="vs-preset-swatch vs-swatch--minimal"></span>
+              <span>Minimal</span>
+            </button>
+          </div>
+
+          <div class="vs-url-row">
+            <input
+              type="url"
+              id="wallpaperUrlInput"
+              class="modal-input"
+              placeholder="https://example.com/wallpaper.jpg"
+              aria-label="Custom wallpaper image URL"
+              autocomplete="off"
+            />
+            <button type="button" class="secondary-btn" id="applyWallpaperUrlBtn">Apply</button>
+          </div>
+
+          <div class="vs-upload-row">
+            <label class="secondary-btn vs-upload-btn" for="wallpaperFileInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Upload Image
+            </label>
+            <input type="file" id="wallpaperFileInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <button type="button" class="ghost-btn" id="clearWallpaperBtn">Clear Custom</button>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="wallpaperBlurInput">Backdrop Blur</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="wallpaperBlurInput" class="vs-range" min="0" max="24" step="1" value="0" />
+              <span class="vs-range-value" id="wallpaperBlurVal">0px</span>
+            </div>
+          </div>
+
+          <div class="vs-control-row">
+            <label class="vs-label" for="wallpaperDimInput">Dark Overlay</label>
+            <div class="vs-range-wrap">
+              <input type="range" id="wallpaperDimInput" class="vs-range" min="0" max="85" step="5" value="45" />
+              <span class="vs-range-value" id="wallpaperDimVal">45%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="ghost-btn" id="resetVisualSettingsBtn">Reset Defaults</button>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneVisualSettingsBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct File Auto-Save Modal -->
+  <div class="modal-backdrop" id="fileSyncModal" hidden role="dialog" aria-modal="true" aria-labelledby="fileSyncTitle">
+    <div class="modal-card visual-settings-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Direct Disk Persistence</span>
+          <h2 class="modal-title" id="fileSyncTitle">Auto-Save to File</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeFileSyncModalBtn" aria-label="Close file sync settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="visual-settings-body">
+        <div class="vs-block">
+          <div class="fs-status-row">
+            <div class="fs-status-main">
+              <span class="file-sync-dot file-sync-dot--lg" id="fsStatusDot" aria-hidden="true"></span>
+              <div>
+                <div class="fs-status-title" id="fsStatusTitle">Not connected to a local file</div>
+                <div class="fs-status-sub" id="fsStatusSub">Connect index.html or a .json file so every add, edit &amp; delete saves automatically.</div>
+              </div>
+            </div>
+          </div>
+          <p class="fs-support-note" id="fsSupportNote" hidden>
+            Your browser doesn&rsquo;t support direct auto-save (use Chrome or Edge). You can still use Download / Import below.
+          </p>
+          <label class="fs-check-row">
+            <input type="checkbox" id="fsAutoSaveToggle" checked />
+            <span>Auto-save every change (links, sections, notes, passwords, pins &amp; theme prefs)</span>
+          </label>
+        </div>
+
+        <div class="vs-block">
+          <h3 class="vs-block-title">1. Connect Local File (Auto-Save)</h3>
+          <p class="vs-block-desc">Pick your file once &mdash; all future changes write directly into it.</p>
+          <div class="fs-actions-grid">
+            <button type="button" class="save-btn fs-action-btn" id="fsConnectHtmlBtn">
+              Connect index.html
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsCreateJsonBtn">
+              New data.json
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsOpenJsonBtn">
+              Open data.json
+            </button>
+            <button type="button" class="secondary-btn fs-action-btn" id="fsReconnectBtn" hidden>
+              Reconnect Saved File
+            </button>
+          </div>
+          <div class="fs-inline-actions" id="fsConnectedActions" hidden>
+            <button type="button" class="secondary-btn" id="fsSaveNowBtn">Save Now</button>
+            <button type="button" class="secondary-btn" id="fsLoadFromFileBtn">Load from File</button>
+            <button type="button" class="ghost-btn" id="fsDisconnectBtn">Disconnect</button>
+          </div>
+        </div>
+
+        <div class="vs-block">
+          <h3 class="vs-block-title">2. One-Click Backup / Restore (All Browsers)</h3>
+          <p class="vs-block-desc">Works everywhere, including mobile &amp; Firefox. Passwords are saved in plain JSON &mdash; keep this file private.</p>
+          <div class="fs-inline-actions">
+            <button type="button" class="secondary-btn" id="fsDownloadHtmlBtn">Download index.html</button>
+            <button type="button" class="secondary-btn" id="fsDownloadJsonBtn">Download JSON</button>
+            <label class="secondary-btn vs-upload-btn" for="fsImportJsonInput">Import JSON</label>
+            <input type="file" id="fsImportJsonInput" class="sr-only" accept="application/json,.json" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="section-hint" id="fsLastSavedText">Not saved to file yet</span>
+        <div class="modal-footer-right">
+          <button type="button" class="save-btn" id="doneFileSyncModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Encryption / Lock Modal -->
+  <div class="modal-backdrop" id="vaultSecurityModal" hidden role="dialog" aria-modal="true" aria-labelledby="vaultSecurityTitle">
+    <div class="modal-card vault-security-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">AES-256-GCM Client-Side Encryption</span>
+          <h2 class="modal-title" id="vaultSecurityTitle">Encrypt Password Vault</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeVaultSecurityModalBtn" aria-label="Close vault encryption modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="vaultSecurityForm">
+        <p class="vs-block-desc" id="vaultSecurityDesc">
+          Protect all saved passwords with a master passphrase (PBKDF2 310,000 iterations + AES-256-GCM). Only encrypted ciphertext is stored in localStorage &amp; Firebase.
+        </p>
+
+        <label class="field-group" id="vaultCurrentPassGroup" hidden>
+          <span class="field-label">Current Master Passphrase</span>
+          <input
+            type="password"
+            id="vaultCurrentPassInput"
+            class="modal-input"
+            placeholder="Enter current passphrase"
+            autocomplete="current-password"
+          />
+        </label>
+
+        <label class="field-group" id="vaultNewPassGroup">
+          <span class="field-label" id="vaultNewPassLabel">Master Passphrase</span>
+          <input
+            type="password"
+            id="vaultNewPassInput"
+            class="modal-input"
+            placeholder="Minimum 6 characters"
+            autocomplete="new-password"
+          />
+        </label>
+
+        <label class="field-group" id="vaultConfirmPassGroup">
+          <span class="field-label">Confirm Passphrase</span>
+          <input
+            type="password"
+            id="vaultConfirmPassInput"
+            class="modal-input"
+            placeholder="Re-enter master passphrase"
+            autocomplete="new-password"
+          />
+        </label>
+
+        <p class="vault-warning-note" id="vaultWarningNote">
+          If you forget your master passphrase, encrypted passwords cannot be recovered. Keep a safe copy.
+        </p>
+
+        <div class="modal-footer">
+          <button type="button" class="ghost-btn danger-ghost-btn" id="vaultDisableEncBtn" hidden>Disable Encryption</button>
+          <div class="modal-footer-right">
+            <button type="button" class="secondary-btn" id="cancelVaultSecurityBtn">Cancel</button>
+            <button type="submit" class="save-btn" id="vaultSecuritySubmitBtn">Enable Encryption</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copied to clipboard</span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" hidden>Undo</button>
+  </div>
+
+  <script type="application/json" id="personalLinksEmbeddedData">{}</script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="sync-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

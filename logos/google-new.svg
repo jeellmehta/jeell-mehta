@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="128" height="128">
+  <defs>
+    <clipPath id="gClip">
+      <path d="M12.2 9.9v4.4h6.24c-.52 2.66-2.92 4.64-6.24 4.64-3.82 0-6.94-3.16-6.94-6.94s3.12-6.94 6.94-6.94c1.74 0 3.24.6 4.44 1.76l3.3-3.3C18.02 1.62 15.36.5 12.2.5 5.84.5.7 5.64.7 12S5.84 23.5 12.2 23.5c6.64 0 11.1-4.66 11.1-11.24 0-.76-.08-1.48-.2-2.36z" />
+    </clipPath>
+    <radialGradient id="gBlue" cx="88%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#2b7fff" />
+      <stop offset="60%" stop-color="#3186ff" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#3186ff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gTeal" cx="72%" cy="84%" r="42%">
+      <stop offset="0%" stop-color="#00a5b7" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#00a5b7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gGreen" cx="38%" cy="94%" r="58%">
+      <stop offset="0%" stop-color="#0ebc5f" />
+      <stop offset="56%" stop-color="#22c55e" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0ebc5f" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gYellow" cx="10%" cy="54%" r="52%">
+      <stop offset="0%" stop-color="#ffd314" />
+      <stop offset="58%" stop-color="#ffb800" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#ffd314" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gRed" cx="54%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#ff4641" />
+      <stop offset="58%" stop-color="#ff4d58" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#ff4641" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#gClip)">
+    <rect x="0" y="0" width="24" height="24" fill="#2b7fff" />
+    <rect x="0" y="0" width="24" height="24" fill="url(#gGreen)" />
+    <rect x="0" y="0" width="24" height="24" fill="url(#gTeal)" />
+    <rect x="0" y="0" width="24" height="24" fill="url(#gYellow)" />
+    <rect x="0" y="0" width="24" height="24" fill="url(#gRed)" />
+    <rect x="0" y="0" width="24" height="24" fill="url(#gBlue)" />
+  </g>
+</svg>
